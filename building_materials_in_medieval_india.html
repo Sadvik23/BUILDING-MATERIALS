@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Materials in Medieval India</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: All 4 Website Style Pairings (Poppins/Inter, Merriweather/Open Sans, Playfair Display/Lato, Montserrat/Roboto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Merriweather:wght@700;900&family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['var(--font-body)', 'sans-serif'],
+                        serif: ['var(--font-heading)', 'serif'],
+                        display: ['var(--font-heading)', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F6F1E7',
+                            200: '#ECE3D3',
+                            300: '#DDD0BA',
+                        },
+                        sandstone: {
+                            100: '#F9ECE4',
+                            500: '#C86D44',
+                            600: '#B55730',
+                            700: '#9A4422',
+                        },
+                        terracotta: {
+                            600: '#A8482B',
+                            700: '#8F3A21',
+                            800: '#722D19',
+                        },
+                        ochre: {
+                            100: '#FBF3DE',
+                            500: '#B8860B',
+                            600: '#946B07',
+                        },
+                        slateStone: {
+                            700: '#3D3A3C',
+                            800: '#2B282A',
+                            900: '#1E1B1D',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dynamic Typography Themes */
+        :root,
+        [data-font-theme="historical"] {
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+        [data-font-theme="modern"] {
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        [data-font-theme="academic"] {
+            --font-heading: 'Merriweather', serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+        [data-font-theme="technical"] {
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+        body {
+            font-family: var(--font-body);
+        }
+        h1, h2, h3, h4, .font-serif, .font-display {
+            font-family: var(--font-heading);
+        }
+        /* Konark Sun Temple full-page background with warm archival overlay */
+        .konark-page-bg {
+            background-color: #1E1B1D;
+            background-image:
+                linear-gradient(to bottom, rgba(30, 27, 29, 0.72), rgba(246, 241, 231, 0.86) 420px, rgba(246, 241, 231, 0.90) 100%),
+                url('https://upload.wikimedia.org/wikipedia/commons/4/47/Konarka_Temple.jpg');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        /* Konark Sun Temple hero & banner treatment with deep readable scrim */
+        .arch-pattern {
+            background-color: #1E1B1D;
+            background-image:
+                linear-gradient(135deg, rgba(24, 20, 22, 0.80) 0%, rgba(43, 35, 32, 0.68) 55%, rgba(114, 45, 25, 0.72) 100%),
+                url('https://upload.wikimedia.org/wikipedia/commons/4/47/Konarka_Temple.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* Smooth view transitions */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-enter {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .card-lift {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -10px rgba(30, 27, 29, 0.14);
+        }
+    </style>
+</head>
+<body class="konark-page-bg text-slateStone-900 font-sans antialiased selection:bg-sandstone-600 selection:text-white min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY TOP NAVIGATION BAR                                             -->
+    <!-- ===================================================================== -->
+    <nav class="sticky top-0 z-40 bg-slateStone-900/95 backdrop-blur-md text-parchment-100 border-b border-ochre-500/40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <button onclick="switchView('overview')" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-terracotta-700 border border-ochre-500/50 flex items-center justify-center text-parchment-50 shrink-0 group-hover:bg-terracotta-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-6a3 3 0 016 0v6"/>
+                    </svg>
+            <!-- Primary Two-Part Navigation + Typography Style Switcher -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button id="nav-overview" onclick="switchView('overview')" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-ochre-500/20 text-ochre-100 border border-ochre-500/50">
+                    1. Overview &amp; Materials
+                </button>
+                <button id="nav-archive" onclick="switchView('archive')" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-parchment-200 hover:text-white hover:bg-slateStone-800 border border-transparent flex items-center gap-1.5">
+                    <span>2. Monument Archive &amp; Data Portal</span>
+                    <span id="nav-count-badge" class="px-1.5 py-0.5 rounded-full bg-terracotta-700 text-white text-[10px] font-bold">0</span>
+                </button>
+                <label for="font-theme-selector" class="sr-only">Website Typography Style</label>
+                <select id="font-theme-selector" onchange="applyFontTheme(this.value, true)" title="Switch website font style" class="px-2.5 py-2 rounded-xl bg-slateStone-800 hover:bg-slateStone-700 text-parchment-100 border border-ochre-500/40 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ochre-500/50 cursor-pointer">
+                    <option value="historical">Historical (Playfair + Lato)</option>
+                    <option value="modern">Modern (Poppins + Inter)</option>
+                    <option value="academic">Academic (Merriweather + Open Sans)</option>
+                    <option value="technical">Technical (Montserrat + Roboto)</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- PART 1: INTRODUCTORY OVERVIEW & MATERIALS GUIDE (DEFAULT LANDING)     -->
+    <!-- ===================================================================== -->
+    <main id="view-overview" class="flex-grow view-enter">
+
+        <!-- 1. HERO SECTION -->
+        <header class="arch-pattern text-parchment-50 border-b-4 border-ochre-500/80 shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                <div class="max-w-4xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-800/90 border border-ochre-500/40 text-ochre-100 text-xs font-semibold tracking-wider uppercase mb-5">
+                        <span>Part 1 • Historical &amp; Materials Overview</span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
+                        Building Materials in Medieval India
+                    </h1>
+                    <p class="mt-4 text-base sm:text-lg text-parchment-100 leading-relaxed max-w-2xl drop-shadow">
+                        Build your own structured guide to Medieval India, its traditional construction materials, and Early vs. Late Medieval architecture—adding each entry one by one before entering the Monument Archive.
+                    </p>
+                    <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                        <button onclick="switchView('archive')" class="px-6 py-3.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-sm sm:text-base shadow-lg border border-ochre-500/40 transition cursor-pointer flex items-center gap-2">
+                            <span>Enter Monument Archive</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                        <a href="#section-understanding" class="px-6 py-3.5 rounded-xl bg-parchment-100/95 hover:bg-white text-slateStone-900 font-semibold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+                            <span>Start Adding Overview Data</span>
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
+
+            <!-- 2. SECTION A: ABOUT MEDIEVAL INDIA (USER-MANAGED) -->
+            <section id="section-understanding" class="scroll-mt-24 bg-parchment-50/95 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-parchment-300 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-parchment-200 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-700">Section A • Historical Context</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateStone-900 mt-1">
+                            About Medieval India
+                        </h2>
+                        <p class="text-sm text-slateStone-700 mt-1">Add your own notes on Medieval Indian history, regional geology, and architectural evolution one by one.</p>
+                    </div>
+                    <button onclick="openTopicModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer inline-flex items-center gap-1.5 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Add Overview Note</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Topics Grid -->
+                <div id="overview-topics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+                <!-- Empty State for Section A -->
+                <div id="overview-topics-empty" class="rounded-xl p-8 border-2 border-dashed border-parchment-300 bg-parchment-100/70 text-center space-y-3">
+                    <p class="font-serif text-lg font-bold text-slateStone-900">No overview notes added yet</p>
+                    <p class="text-xs sm:text-sm text-slateStone-700 max-w-md mx-auto">Click below to add your first note explaining Medieval India or regional stone geology.</p>
+                    <button onclick="openTopicModal()" class="px-4 py-2 rounded-xl bg-slateStone-900 hover:bg-slateStone-800 text-white text-xs font-semibold transition cursor-pointer">
+                        + Add First Overview Note
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. SECTION B: BUILDING MATERIALS USED (USER-MANAGED) -->
+            <section id="section-materials" class="scroll-mt-24 bg-parchment-50/95 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-parchment-300 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-parchment-200 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-700">Section B • Material Science</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateStone-900 mt-1">
+                            Building Materials Used in Medieval India
+                        </h2>
+                        <p class="text-sm text-slateStone-700 mt-1">Add each construction material (stone, brick, lime mortar, interlocking joinery, etc.) one by one.</p>
+                    </div>
+                    <button onclick="openMaterialModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer inline-flex items-center gap-1.5 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Add Material</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Materials Grid -->
+                <div id="overview-materials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <!-- Empty State for Section B -->
+                <div id="overview-materials-empty" class="rounded-xl p-8 border-2 border-dashed border-parchment-300 bg-parchment-100/70 text-center space-y-3">
+                    <p class="font-serif text-lg font-bold text-slateStone-900">No building materials added yet</p>
+                    <p class="text-xs sm:text-sm text-slateStone-700 max-w-md mx-auto">Add your first material card (e.g., Khondalite, Granite, Red Sandstone, Lime-Surkhi Mortar).</p>
+                    <button onclick="openMaterialModal()" class="px-4 py-2 rounded-xl bg-slateStone-900 hover:bg-slateStone-800 text-white text-xs font-semibold transition cursor-pointer">
+                        + Add First Material
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. SECTION C: EARLY MEDIEVAL VS. LATE MEDIEVAL (USER-MANAGED) -->
+            <section id="section-comparison" class="scroll-mt-24 bg-parchment-50/95 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-parchment-300 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-parchment-200 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-700">Section C • Era Breakdown</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateStone-900 mt-1">
+                            Early Medieval vs. Late Medieval
+                        </h2>
+                        <p class="text-sm text-slateStone-700 mt-1">Add key characteristics, dynasties, and engineering features for each medieval era one by one.</p>
+                    </div>
+                    <button onclick="openEraPointModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer inline-flex items-center gap-1.5 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Add Era Point</span>
+                    </button>
+                </div>
+
+                <!-- Two-Column User-Managed Breakdown -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Early Medieval Column -->
+                    <div class="bg-parchment-50 rounded-2xl border-2 border-ochre-500/50 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-ochre-100/80 px-5 py-4 border-b border-ochre-500/30 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-ochre-600">Phase I</span>
+                                    <h3 class="font-serif text-xl font-bold text-slateStone-900">Early Medieval Period</h3>
+                                </div>
+                                <button onclick="openEraPointModal('Early Medieval')" class="px-3 py-1.5 rounded-lg bg-ochre-500 hover:bg-ochre-600 text-white text-xs font-bold transition cursor-pointer shrink-0">
+                                    + Add Point
+                                </button>
+                            </div>
+                            <div id="early-points-list" class="p-5 space-y-3"></div>
+                            <div id="early-points-empty" class="p-6 text-center text-xs text-slateStone-700">
+                                No Early Medieval points added yet. Click <strong>+ Add Point</strong> above.
+                            </div>
+                        </div>
+                        <div class="px-5 py-3 bg-parchment-200/60 border-t border-parchment-300">
+                            <button onclick="openArchiveFiltered('Early Medieval')" class="text-xs font-bold uppercase tracking-wider text-ochre-600 hover:text-slateStone-900 transition cursor-pointer flex items-center gap-1.5">
+                                <span>Open Early Medieval in Monument Archive</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Late Medieval Column -->
+                    <div class="bg-parchment-50 rounded-2xl border-2 border-terracotta-600/50 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-sandstone-100/90 px-5 py-4 border-b border-terracotta-600/30 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-700">Phase II</span>
+                                    <h3 class="font-serif text-xl font-bold text-slateStone-900">Late Medieval Period</h3>
+                                </div>
+                                <button onclick="openEraPointModal('Late Medieval')" class="px-3 py-1.5 rounded-lg bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold transition cursor-pointer shrink-0">
+                                    + Add Point
+                                </button>
+                            </div>
+                            <div id="late-points-list" class="p-5 space-y-3"></div>
+                            <div id="late-points-empty" class="p-6 text-center text-xs text-slateStone-700">
+                                No Late Medieval points added yet. Click <strong>+ Add Point</strong> above.
+                            </div>
+                        </div>
+                        <div class="px-5 py-3 bg-parchment-200/60 border-t border-parchment-300">
+                            <button onclick="openArchiveFiltered('Late Medieval')" class="text-xs font-bold uppercase tracking-wider text-terracotta-700 hover:text-slateStone-900 transition cursor-pointer flex items-center gap-1.5">
+                                <span>Open Late Medieval in Monument Archive</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. TRANSITION BANNER (END OF PART 1) -->
+            <section class="arch-pattern rounded-3xl p-8 sm:p-12 border-2 border-ochre-500/50 shadow-xl text-center text-parchment-50">
+                <span class="inline-block px-3 py-1 rounded-full bg-ochre-500/20 border border-ochre-500/40 text-ochre-100 text-xs font-bold uppercase tracking-widest mb-3">
+                    Proceed to Part 2
+                </span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white">
+                    Ready to Enter the Monument Archive?
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-parchment-100 max-w-2xl mx-auto">
+                    Add and manage Early and Late Medieval monuments with their time period, dynasty, material compositions, most used material, and approximate build time.
+                </p>
+                <div class="mt-7">
+                    <button onclick="switchView('archive')" class="px-8 py-4 rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-base shadow-xl border border-ochre-500/50 transition cursor-pointer inline-flex items-center gap-2.5">
+                        <span>Enter Monument Archive &amp; Add Data</span>
+                        <span class="text-lg" aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PART 2: MONUMENT ARCHIVE & DATA ENTRY PORTAL (EMPTY BY DEFAULT)       -->
+    <!-- ===================================================================== -->
+    <main id="view-archive" class="hidden flex-grow view-enter">
+
+        <!-- Part 2 Header -->
+        <header class="arch-pattern text-parchment-50 border-b-4 border-terracotta-600 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <button onclick="switchView('overview')" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ochre-100 hover:text-white mb-2.5 transition cursor-pointer">
+                            <span>← Back to Overview</span>
+                        </button>
+                        <h1 class="font-serif text-2xl sm:text-4xl font-bold text-white">
+                            Monument Archive &amp; Data Portal
+                        </h1>
+                        <p class="text-sm text-parchment-200 mt-1.5 max-w-2xl">
+                            Build your own Medieval Indian architectural archive. Add, edit, filter, and export Early and Late Medieval monument records.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="openAddModal()" class="px-5 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-sm shadow-md border border-ochre-500/40 transition cursor-pointer flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+                            <span>Add Monument</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+            <!-- 1. SUMMARY STATS BAR -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-parchment-50/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-parchment-300 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slateStone-700/75 block">Total Monuments</span>
+                    <span id="stat-total" class="font-serif text-3xl font-bold text-slateStone-900 mt-1 block">0</span>
+                </div>
+                <div class="bg-parchment-50/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-ochre-500/40 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-ochre-600 block">Early Medieval</span>
+                    <span id="stat-early" class="font-serif text-3xl font-bold text-slateStone-900 mt-1 block">0</span>
+                </div>
+                <div class="bg-parchment-50/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-terracotta-600/40 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700 block">Late Medieval</span>
+                    <span id="stat-late" class="font-serif text-3xl font-bold text-slateStone-900 mt-1 block">0</span>
+                </div>
+                <div class="bg-parchment-50/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-parchment-300 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slateStone-700/75 block">Most Common Material</span>
+                    <span id="stat-top-material" class="font-serif text-xl sm:text-2xl font-bold text-sandstone-700 mt-1.5 block truncate">—</span>
+                </div>
+            </section>
+
+            <!-- 2. FILTER & CONTROLS TOOLBAR -->
+            <section class="bg-parchment-50 rounded-2xl p-4 sm:p-5 border border-parchment-300 shadow-sm space-y-4">
+                <!-- Top Row: Era Segmented Tabs + View Toggle -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <!-- Era Segmented Tabs -->
+                    <div class="inline-flex flex-wrap p-1 rounded-xl bg-parchment-200 border border-parchment-300 gap-1" role="tablist">
+                        <button onclick="setEraFilter('All')" id="tab-era-all" class="era-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-slateStone-900 text-white shadow-sm">
+                            All Eras
+                        </button>
+                        <button onclick="setEraFilter('Early Medieval')" id="tab-era-early" class="era-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slateStone-800 hover:bg-parchment-100">
+                            Early Medieval (6th–12th C.)
+                        </button>
+                        <button onclick="setEraFilter('Late Medieval')" id="tab-era-late" class="era-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slateStone-800 hover:bg-parchment-100">
+                            Late Medieval (13th–18th C.)
+                        </button>
+                    </div>
+
+                    <!-- View Toggle: Card vs. Engineering Table -->
+                    <div class="inline-flex p-1 rounded-xl bg-parchment-200 border border-parchment-300 self-start md:self-auto">
+                        <button onclick="setDisplayMode('card')" id="btn-mode-card" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-slateStone-900 shadow-sm">
+                            Card View
+                        </button>
+                        <button onclick="setDisplayMode('table')" id="btn-mode-table" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slateStone-700 hover:text-slateStone-900">
+                            Engineering Table View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Search, Material Dropdown, Export & Reset -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                    <div class="md:col-span-5 relative">
+                        <svg class="w-4 h-4 text-slateStone-700/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="search-input" type="text" oninput="renderArchive()" placeholder="Search monument, dynasty, material, location..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm text-slateStone-900 placeholder-slateStone-700/50 focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <select id="material-filter" onchange="renderArchive()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm text-slateStone-900 focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600 cursor-pointer">
+                            <option value="All">All Primary Materials</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-4 flex flex-wrap items-center justify-start md:justify-end gap-2">
+                        <input id="import-json-input" type="file" accept=".json,application/json" onchange="handleImportJSON(event)" class="hidden">
+                        <button onclick="document.getElementById('import-json-input').click()" class="px-3 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-xs font-semibold transition cursor-pointer">
+                            Import JSON
+                        </button>
+                        <button id="btn-export-csv" onclick="exportCSV()" class="px-3 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-xs font-semibold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                            Export CSV
+                        </button>
+                        <button id="btn-export-json" onclick="exportJSON()" class="px-3 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-xs font-semibold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                            Export JSON
+                        </button>
+                        <button id="btn-clear-all" onclick="openClearAllModal()" class="px-3 py-2.5 rounded-xl bg-white hover:bg-sandstone-100 text-terracotta-700 border border-terracotta-600/30 text-xs font-semibold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Count -->
+            <div class="flex items-center justify-between text-xs text-slateStone-700 px-1">
+                <span id="results-count-label">Showing 0 monuments</span>
+                <span class="hidden sm:inline">All entries are saved automatically in your browser</span>
+            </div>
+
+            <!-- 3. ARCHIVE CONTENT CONTAINER (CARDS OR TABLE) -->
+            <section id="archive-card-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+            <section id="archive-table-wrapper" class="hidden bg-parchment-50 rounded-2xl border border-parchment-300 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slateStone-900 text-parchment-100 text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-4 font-semibold">Era</th>
+                                <th class="py-3.5 px-4 font-semibold">Monument &amp; Location</th>
+                                <th class="py-3.5 px-4 font-semibold">Time Period</th>
+                                <th class="py-3.5 px-4 font-semibold">Dynasty</th>
+                                <th class="py-3.5 px-4 font-semibold">Material Used Most</th>
+                                <th class="py-3.5 px-4 font-semibold">Materials Compositions</th>
+                                <th class="py-3.5 px-4 font-semibold">Approx. Build Time</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="archive-table-body" class="divide-y divide-parchment-200 text-slateStone-800"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Empty Archive State (0 total records) -->
+            <section id="archive-zero-state" class="hidden bg-parchment-50 rounded-2xl p-10 sm:p-14 border-2 border-dashed border-parchment-300 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-parchment-200 border border-parchment-300 flex items-center justify-center text-terracotta-700">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-6a3 3 0 016 0v6"/>
+                    </svg>
+                </div>
+                <div class="max-w-md mx-auto">
+                    <h3 class="font-serif text-2xl font-bold text-slateStone-900">Your Archive is Currently Empty</h3>
+                    <p class="text-sm text-slateStone-700 mt-1.5">
+                        No monuments have been added yet. Start building your own Medieval India materials database by adding your first monument record or importing a JSON file.
+                    </p>
+                </div>
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="openAddModal()" class="px-6 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-sm shadow-md transition cursor-pointer inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Add Your First Monument</span>
+                    </button>
+                    <button onclick="document.getElementById('import-json-input').click()" class="px-5 py-3 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 font-semibold text-sm transition cursor-pointer">
+                        Import JSON Backup
+                    </button>
+                </div>
+            </section>
+
+            <!-- Empty Filter State (records exist, but filter returned 0) -->
+            <section id="archive-empty-state" class="hidden bg-parchment-50 rounded-2xl p-12 border border-parchment-300 text-center">
+                <p class="font-serif text-xl font-bold text-slateStone-900">No matching monuments found</p>
+                <p class="text-sm text-slateStone-700 mt-1">Try adjusting your search query, era tab, or primary material filter.</p>
+                <button onclick="clearFilters()" class="mt-4 px-4 py-2 rounded-xl bg-slateStone-900 text-white text-xs font-semibold hover:bg-slateStone-800 transition cursor-pointer">
+                    Clear All Filters
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PART 1 MODALS: ADD/EDIT OVERVIEW TOPIC, MATERIAL, AND ERA POINT       -->
+    <!-- ===================================================================== -->
+
+    <!-- Modal: Add / Edit Overview Note (Section A) -->
+    <div id="topic-modal" class="hidden fixed inset-0 z-50 bg-slateStone-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-parchment-50 rounded-2xl border border-parchment-300 shadow-2xl w-full max-w-lg overflow-hidden my-8">
+            <div class="bg-slateStone-900 text-parchment-50 px-6 py-4 flex items-center justify-between border-b border-ochre-500/40">
+                <h2 id="topic-modal-title" class="font-serif text-xl font-bold text-white">Add Overview Note</h2>
+                <button onclick="closeTopicModal()" class="p-2 rounded-lg text-parchment-200 hover:text-white hover:bg-slateStone-800 transition cursor-pointer" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="topic-form" onsubmit="handleSaveTopic(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="topic-tag" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Subtitle / Region / Period (Optional)</label>
+                    <input id="topic-tag" type="text" placeholder="e.g., c. 600–1750 CE or Odisha &amp; Deccan" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                </div>
+                <div>
+                    <label for="topic-title" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Heading *</label>
+                    <input id="topic-title" type="text" required placeholder="e.g., Understanding Medieval India" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                </div>
+                <div>
+                    <label for="topic-desc" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Explanation *</label>
+                    <textarea id="topic-desc" rows="4" required placeholder="Write your explanation here..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600"></textarea>
+                </div>
+                <div class="pt-3 border-t border-parchment-200 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeTopicModal()" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-sm font-semibold transition cursor-pointer">Cancel</button>
+                    <button id="topic-submit-btn" type="submit" class="px-5 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-sm font-semibold shadow-md transition cursor-pointer">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add / Edit Building Material (Section B) -->
+    <div id="material-modal" class="hidden fixed inset-0 z-50 bg-slateStone-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-parchment-50 rounded-2xl border border-parchment-300 shadow-2xl w-full max-w-lg overflow-hidden my-8">
+            <div class="bg-slateStone-900 text-parchment-50 px-6 py-4 flex items-center justify-between border-b border-ochre-500/40">
+                <h2 id="material-modal-title" class="font-serif text-xl font-bold text-white">Add Building Material</h2>
+                <button onclick="closeMaterialModal()" class="p-2 rounded-lg text-parchment-200 hover:text-white hover:bg-slateStone-800 transition cursor-pointer" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="material-form" onsubmit="handleSaveMaterial(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="mat-name" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Material Name *</label>
+                        <input id="mat-name" type="text" required placeholder="e.g., Khondalite Stone" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                    </div>
+                    <div>
+                        <label for="mat-category" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Category *</label>
+                        <input id="mat-category" type="text" required placeholder="e.g., Metamorphic Stone" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                    </div>
+                </div>
+                <div>
+                    <label for="mat-property" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Key Property (Optional)</label>
+                    <input id="mat-property" type="text" placeholder="e.g., High Carvability / Hydraulic Strength" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                </div>
+                <div>
+                    <label for="mat-desc" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Brief Explanation *</label>
+                    <textarea id="mat-desc" rows="3" required placeholder="Describe how this material was used in Medieval India..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600"></textarea>
+                </div>
+                <div>
+                    <label for="mat-tags" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Tags (comma-separated, Optional)</label>
+                    <input id="mat-tags" type="text" placeholder="e.g., Konark Temple, Iron Clamps, Odisha" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                </div>
+                <div class="pt-3 border-t border-parchment-200 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeMaterialModal()" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-sm font-semibold transition cursor-pointer">Cancel</button>
+                    <button id="mat-submit-btn" type="submit" class="px-5 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-sm font-semibold shadow-md transition cursor-pointer">Save Material</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add / Edit Early or Late Medieval Point (Section C) -->
+    <div id="era-point-modal" class="hidden fixed inset-0 z-50 bg-slateStone-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-parchment-50 rounded-2xl border border-parchment-300 shadow-2xl w-full max-w-lg overflow-hidden my-8">
+            <div class="bg-slateStone-900 text-parchment-50 px-6 py-4 flex items-center justify-between border-b border-ochre-500/40">
+                <h2 id="era-point-modal-title" class="font-serif text-xl font-bold text-white">Add Medieval Era Point</h2>
+                <button onclick="closeEraPointModal()" class="p-2 rounded-lg text-parchment-200 hover:text-white hover:bg-slateStone-800 transition cursor-pointer" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="era-point-form" onsubmit="handleSaveEraPoint(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-2">Select Era *</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="eraPointType" value="Early Medieval" checked class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-parchment-300 bg-white peer-checked:border-ochre-500 peer-checked:bg-ochre-100/60 transition text-center">
+                                <span class="block text-sm font-bold text-slateStone-900">Early Medieval</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="eraPointType" value="Late Medieval" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-parchment-300 bg-white peer-checked:border-terracotta-600 peer-checked:bg-sandstone-100/70 transition text-center">
+                                <span class="block text-sm font-bold text-slateStone-900">Late Medieval</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label for="era-point-title" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Point Title *</label>
+                    <input id="era-point-title" type="text" required placeholder="e.g., Structural System or Key Dynasties" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                </div>
+                <div>
+                    <label for="era-point-desc" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Details *</label>
+                    <textarea id="era-point-desc" rows="3" required placeholder="Explain this characteristic of the selected era..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600"></textarea>
+                </div>
+                <div class="pt-3 border-t border-parchment-200 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeEraPointModal()" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-sm font-semibold transition cursor-pointer">Cancel</button>
+                    <button id="era-point-submit-btn" type="submit" class="px-5 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-sm font-semibold shadow-md transition cursor-pointer">Save Point</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADD / EDIT MONUMENT DATA MODAL                                        -->
+    <!-- ===================================================================== -->
+    <div id="add-modal" class="hidden fixed inset-0 z-50 bg-slateStone-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-parchment-50 rounded-2xl border border-parchment-300 shadow-2xl w-full max-w-2xl overflow-hidden my-8">
+            <!-- Modal Header -->
+            <div class="bg-slateStone-900 text-parchment-50 px-6 py-4 flex items-center justify-between border-b border-ochre-500/40">
+                <div>
+                    <h2 id="modal-title" class="font-serif text-xl font-bold text-white">Add New Monument Record</h2>
+                    <p id="modal-subtitle" class="text-xs text-parchment-200 mt-0.5">Enter an Early or Late Medieval architectural record into your archive</p>
+                </div>
+                <button onclick="closeAddModal()" class="p-2 rounded-lg text-parchment-200 hover:text-white hover:bg-slateStone-800 transition cursor-pointer" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="add-monument-form" onsubmit="handleSaveMonument(event)" class="p-6 space-y-4">
+                <!-- Era Selector -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-2">Medieval Era *</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="era" value="Early Medieval" checked class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-parchment-300 bg-white peer-checked:border-ochre-500 peer-checked:bg-ochre-100/60 transition text-center">
+                                <span class="block text-sm font-bold text-slateStone-900">Early Medieval</span>
+                                <span class="block text-[11px] text-slateStone-700">c. 6th – 12th Century CE</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="era" value="Late Medieval" class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-parchment-300 bg-white peer-checked:border-terracotta-600 peer-checked:bg-sandstone-100/70 transition text-center">
+                                <span class="block text-sm font-bold text-slateStone-900">Late Medieval</span>
+                                <span class="block text-[11px] text-slateStone-700">c. 13th – 18th Century CE</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Monument Name & Location -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-name" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Monument Name *</label>
+                        <input id="input-name" type="text" required placeholder="e.g., Brihadisvara Temple" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                    </div>
+                    <div>
+                        <label for="input-location" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Location (Optional)</label>
+                        <input id="input-location" type="text" placeholder="e.g., Thanjavur, Tamil Nadu" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                    </div>
+                </div>
+
+                <!-- Time Period & Dynasty -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-period" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Time Period *</label>
+                        <input id="input-period" type="text" required placeholder="e.g., 1003–1010 CE" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                    </div>
+                    <div>
+                        <label for="input-dynasty" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Dynasty Which Built It *</label>
+                        <input id="input-dynasty" type="text" required placeholder="e.g., Chola Dynasty" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                    </div>
+                </div>
+
+                <!-- Material Used Most & Approx. Time Taken -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-primary-material" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Material Used Most *</label>
+                        <input id="input-primary-material" list="material-suggestions" type="text" required placeholder="Select or type material..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                        <datalist id="material-suggestions">
+                            <option value="Granite">
+                            <option value="Basalt">
+                            <option value="Red Sandstone">
+                            <option value="Buff Sandstone">
+                            <option value="Makrana Marble">
+                            <option value="Lakhori Bricks">
+                            <option value="Limestone">
+                            <option value="Laterite">
+                            <option value="Lime-Surkhi Mortar">
+                        </datalist>
+                    </div>
+                    <div>
+                        <label for="input-build-time" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Approx. Time Taken to Build *</label>
+                        <input id="input-build-time" type="text" required placeholder="e.g., ~7 years" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600">
+                    </div>
+                </div>
+
+                <!-- Materials Compositions -->
+                <div>
+                    <label for="input-compositions" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Material Compositions (comma-separated) *</label>
+                    <textarea id="input-compositions" rows="2" required placeholder="e.g., Red Sandstone (core), Makrana Marble (cladding), Lime-Surkhi Mortar, Iron Clamps" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600"></textarea>
+                    <p class="text-[11px] text-slateStone-700 mt-1">Separate individual materials, ratios, or binding techniques with commas to display them as structured tags.</p>
+                </div>
+
+                <!-- Engineering / Historical Notes (Optional) -->
+                <div>
+                    <label for="input-notes" class="block text-xs font-bold uppercase tracking-wider text-slateStone-800 mb-1.5">Engineering / Historical Notes (Optional)</label>
+                    <textarea id="input-notes" rows="2" placeholder="e.g., Built using dry-stone interlocking without mortar; 80-ton granite capstone." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-sandstone-600/40 focus:border-sandstone-600"></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="pt-3 border-t border-parchment-200 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-sm font-semibold transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button id="modal-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-sm font-semibold shadow-md transition cursor-pointer">
+                        Save Monument Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DELETE SINGLE RECORD CONFIRMATION MODAL                               -->
+    <!-- ===================================================================== -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slateStone-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-parchment-50 rounded-2xl border border-parchment-300 shadow-2xl w-full max-w-md p-6 space-y-4">
+            <h3 class="font-serif text-xl font-bold text-slateStone-900">Delete Monument Record?</h3>
+            <p id="delete-modal-text" class="text-sm text-slateStone-700">
+                Are you sure you want to permanently remove this monument from your archive?
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-sm font-semibold transition cursor-pointer">
+                    Cancel
+                </button>
+                <button onclick="confirmDeleteMonument()" class="px-4 py-2 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white text-sm font-semibold transition cursor-pointer">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CLEAR ALL CONFIRMATION MODAL                                          -->
+    <!-- ===================================================================== -->
+    <div id="clear-modal" class="hidden fixed inset-0 z-50 bg-slateStone-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-parchment-50 rounded-2xl border border-parchment-300 shadow-2xl w-full max-w-md p-6 space-y-4">
+            <h3 class="font-serif text-xl font-bold text-slateStone-900">Clear All Monument Records?</h3>
+            <p class="text-sm text-slateStone-700">
+                This will permanently delete all monuments currently saved in your archive. Consider exporting a JSON backup first if you want to keep a copy.
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeClearAllModal()" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slateStone-900 text-sm font-semibold transition cursor-pointer">
+                    Cancel
+                </button>
+                <button onclick="confirmClearAll()" class="px-4 py-2 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white text-sm font-semibold transition cursor-pointer">
+                    Yes, Clear All
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slateStone-900 text-parchment-200 border-t border-ochre-500/30 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <p class="font-display tracking-wider text-parchment-100">BUILDING MATERIALS IN MEDIEVAL INDIA</p>
+            <p class="text-parchment-300/80">Background: Konark Sun Temple, Odisha • Early &amp; Late Medieval Archive</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC (EMPTY INITIAL STATE, CRUD, IMPORT/EXPORT)          -->
+    <!-- ===================================================================== -->
+    <script>
+        // Fresh localStorage keys (both Part 1 & Part 2 start completely empty)
+        const STORAGE_KEY = 'medieval_india_custom_archive_v2';
+        const TOPICS_KEY = 'medieval_india_overview_topics_v1';
+        const MATERIALS_KEY = 'medieval_india_overview_materials_v1';
+        const ERA_POINTS_KEY = 'medieval_india_overview_era_points_v1';
+        const FONT_THEME_KEY = 'medieval_india_font_theme_v1';
+
+        const FONT_THEME_LABELS = {
+            historical: 'Historical Architecture (Playfair Display + Lato)',
+            modern: 'Modern Professional (Poppins + Inter)',
+            academic: 'Academic Research (Merriweather + Open Sans)',
+            technical: 'Technical Engineering (Montserrat + Roboto)'
+        };
+
+        // Application State (ZERO pre-loaded data anywhere)
+        let overviewTopics = [];
+        let overviewMaterials = [];
+        let overviewEraPoints = [];
+        let monuments = [];
+
+        let activeEra = 'All';
+        let displayMode = 'card'; // 'card' | 'table'
+        let editingId = null;
+        let editingTopicId = null;
+        let editingMaterialId = null;
+        let editingEraPointId = null;
+        let pendingDelete = null; // { type: 'monument'|'topic'|'material'|'eraPoint', id: string }
+
+        // Initialize App on Load
+        function initApp() {
+            loadFontTheme();
+            loadOverviewData();
+            loadMonuments();
+            renderOverviewPage();
+            populateMaterialFilter();
+            renderArchive();
+        }
+
+        // Load & Apply Website Typography Style
+        function loadFontTheme() {
+            try {
+                const saved = localStorage.getItem(FONT_THEME_KEY) || 'historical';
+                applyFontTheme(FONT_THEME_LABELS[saved] ? saved : 'historical', false);
+            } catch (err) {
+                applyFontTheme('historical', false);
+            }
+        }
+
+        function applyFontTheme(themeKey, notify = false) {
+            document.documentElement.setAttribute('data-font-theme', themeKey);
+            const selector = document.getElementById('font-theme-selector');
+            if (selector) selector.value = themeKey;
+            try {
+                localStorage.setItem(FONT_THEME_KEY, themeKey);
+            } catch (err) {
+                console.error('Error saving font theme:', err);
+            }
+            if (notify && FONT_THEME_LABELS[themeKey]) {
+                showToast(`Style switched to ${FONT_THEME_LABELS[themeKey]}`, 'info');
+            }
+        }
+
+        // Load Part 1 user-added data from localStorage
+        function loadOverviewData() {
+            try {
+                const t = JSON.parse(localStorage.getItem(TOPICS_KEY) || '[]');
+                const m = JSON.parse(localStorage.getItem(MATERIALS_KEY) || '[]');
+                const e = JSON.parse(localStorage.getItem(ERA_POINTS_KEY) || '[]');
+                overviewTopics = Array.isArray(t) ? t : [];
+                overviewMaterials = Array.isArray(m) ? m : [];
+                overviewEraPoints = Array.isArray(e) ? e : [];
+            } catch (err) {
+                console.error('Error reading Part 1 data:', err);
+                overviewTopics = [];
+                overviewMaterials = [];
+                overviewEraPoints = [];
+            }
+        }
+
+        function saveOverviewData() {
+            try {
+                localStorage.setItem(TOPICS_KEY, JSON.stringify(overviewTopics));
+                localStorage.setItem(MATERIALS_KEY, JSON.stringify(overviewMaterials));
+                localStorage.setItem(ERA_POINTS_KEY, JSON.stringify(overviewEraPoints));
+            } catch (err) {
+                console.error('Error saving Part 1 data:', err);
+            }
+        }
+
+        // =====================================================================
+        // PART 1: RENDERING & ADD/EDIT/DELETE FOR OVERVIEW, MATERIALS & ERAS
+        // =====================================================================
+        function renderOverviewPage() {
+            // 1. Render Overview Topics (Section A)
+            const topicsGrid = document.getElementById('overview-topics-grid');
+            const topicsEmpty = document.getElementById('overview-topics-empty');
+            if (overviewTopics.length === 0) {
+                topicsGrid.innerHTML = '';
+                topicsGrid.classList.add('hidden');
+                topicsEmpty.classList.remove('hidden');
+            } else {
+                topicsEmpty.classList.add('hidden');
+                topicsGrid.classList.remove('hidden');
+                topicsGrid.innerHTML = overviewTopics.map(item => `
+                    <article class="bg-parchment-100/90 rounded-2xl p-5 border border-parchment-300 shadow-sm card-lift flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            ${item.tag ? `<span class="text-[11px] font-bold uppercase tracking-wider text-ochre-600 block">${escapeHTML(item.tag)}</span>` : ''}
+                            <h3 class="font-serif text-xl font-bold text-slateStone-900">${escapeHTML(item.title)}</h3>
+                            <p class="text-sm text-slateStone-700 leading-relaxed whitespace-pre-line">${escapeHTML(item.description)}</p>
+                        </div>
+                        <div class="pt-3 border-t border-parchment-200 flex items-center justify-end gap-3">
+                            <button onclick="openTopicModal('${item.id}')" class="text-xs font-semibold text-slateStone-800 hover:text-sandstone-700 hover:underline cursor-pointer">Edit</button>
+                            <button onclick="openDeleteModal('${item.id}', 'topic')" class="text-xs font-semibold text-terracotta-700 hover:text-terracotta-800 hover:underline cursor-pointer">Delete</button>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            // 2. Render Building Materials (Section B)
+            const matGrid = document.getElementById('overview-materials-grid');
+            const matEmpty = document.getElementById('overview-materials-empty');
+            if (overviewMaterials.length === 0) {
+                matGrid.innerHTML = '';
+                matGrid.classList.add('hidden');
+                matEmpty.classList.remove('hidden');
+            } else {
+                matEmpty.classList.add('hidden');
+                matGrid.classList.remove('hidden');
+                matGrid.innerHTML = overviewMaterials.map((item, idx) => {
+                    const tagsHTML = (item.tags || '')
+                        .split(',')
+                        .map(t => t.trim())
+                        .filter(Boolean)
+                        .map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-parchment-200 font-medium text-slateStone-800">${escapeHTML(t)}</span>`)
+                        .join('');
+                    return `
+                        <article class="bg-parchment-50 rounded-2xl p-5 border border-parchment-300 shadow-sm card-lift flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slateStone-900 text-parchment-50 text-xs font-bold">${String(idx + 1).padStart(2, '0')} • ${escapeHTML(item.category)}</span>
+                                    ${item.property ? `<span class="text-xs font-semibold text-ochre-600 text-right">${escapeHTML(item.property)}</span>` : ''}
+                                </div>
+                                <h3 class="font-serif text-xl font-bold text-slateStone-900">${escapeHTML(item.name)}</h3>
+                                <p class="text-sm text-slateStone-700 mt-2 leading-relaxed whitespace-pre-line">${escapeHTML(item.description)}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-parchment-200 space-y-3">
+                                ${tagsHTML ? `<div class="flex flex-wrap gap-1.5">${tagsHTML}</div>` : ''}
+                                <div class="flex items-center justify-end gap-3">
+                                    <button onclick="openMaterialModal('${item.id}')" class="text-xs font-semibold text-slateStone-800 hover:text-sandstone-700 hover:underline cursor-pointer">Edit</button>
+                                    <button onclick="openDeleteModal('${item.id}', 'material')" class="text-xs font-semibold text-terracotta-700 hover:text-terracotta-800 hover:underline cursor-pointer">Delete</button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            // 3. Render Early vs. Late Medieval Points (Section C)
+            const earlyList = document.getElementById('early-points-list');
+            const earlyEmpty = document.getElementById('early-points-empty');
+            const lateList = document.getElementById('late-points-list');
+            const lateEmpty = document.getElementById('late-points-empty');
+
+            const earlyItems = overviewEraPoints.filter(p => p.era === 'Early Medieval');
+            const lateItems = overviewEraPoints.filter(p => p.era === 'Late Medieval');
+
+            if (earlyItems.length === 0) {
+                earlyList.innerHTML = '';
+                earlyList.classList.add('hidden');
+                earlyEmpty.classList.remove('hidden');
+            } else {
+                earlyEmpty.classList.add('hidden');
+                earlyList.classList.remove('hidden');
+                earlyList.innerHTML = earlyItems.map(p => `
+                    <div class="p-3.5 rounded-xl bg-parchment-100/90 border border-parchment-300 space-y-1">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-semibold text-sm text-slateStone-900">${escapeHTML(p.title)}</h4>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button onclick="openEraPointModal('Early Medieval', '${p.id}')" class="text-[11px] font-semibold text-slateStone-700 hover:text-slateStone-900 hover:underline cursor-pointer">Edit</button>
+                                <button onclick="openDeleteModal('${p.id}', 'eraPoint')" class="text-[11px] font-semibold text-terracotta-700 hover:underline cursor-pointer">Delete</button>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slateStone-700 leading-relaxed whitespace-pre-line">${escapeHTML(p.description)}</p>
+                    </div>
+                `).join('');
+            }
+
+            if (lateItems.length === 0) {
+                lateList.innerHTML = '';
+                lateList.classList.add('hidden');
+                lateEmpty.classList.remove('hidden');
+            } else {
+                lateEmpty.classList.add('hidden');
+                lateList.classList.remove('hidden');
+                lateList.innerHTML = lateItems.map(p => `
+                    <div class="p-3.5 rounded-xl bg-parchment-100/90 border border-parchment-300 space-y-1">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-semibold text-sm text-slateStone-900">${escapeHTML(p.title)}</h4>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button onclick="openEraPointModal('Late Medieval', '${p.id}')" class="text-[11px] font-semibold text-slateStone-700 hover:text-slateStone-900 hover:underline cursor-pointer">Edit</button>
+                                <button onclick="openDeleteModal('${p.id}', 'eraPoint')" class="text-[11px] font-semibold text-terracotta-700 hover:underline cursor-pointer">Delete</button>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slateStone-700 leading-relaxed whitespace-pre-line">${escapeHTML(p.description)}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Section A Modal Controls
+        function openTopicModal(id = null) {
+            editingTopicId = id;
+            const form = document.getElementById('topic-form');
+            form.reset();
+            if (id) {
+                const item = overviewTopics.find(t => t.id === id);
+                if (!item) return;
+                document.getElementById('topic-modal-title').textContent = 'Edit Overview Note';
+                document.getElementById('topic-submit-btn').textContent = 'Update Note';
+                document.getElementById('topic-tag').value = item.tag || '';
+                document.getElementById('topic-title').value = item.title;
+                document.getElementById('topic-desc').value = item.description;
+            } else {
+                document.getElementById('topic-modal-title').textContent = 'Add Overview Note';
+                document.getElementById('topic-submit-btn').textContent = 'Save Note';
+            }
+            document.getElementById('topic-modal').classList.remove('hidden');
+            document.getElementById('topic-title').focus();
+        }
+
+        function closeTopicModal() {
+            editingTopicId = null;
+            document.getElementById('topic-modal').classList.add('hidden');
+            document.getElementById('topic-form').reset();
+        }
+
+        function handleSaveTopic(event) {
+            event.preventDefault();
+            const tag = document.getElementById('topic-tag').value.trim();
+            const title = document.getElementById('topic-title').value.trim();
+            const description = document.getElementById('topic-desc').value.trim();
+            if (!title || !description) return;
+
+            if (editingTopicId) {
+                const idx = overviewTopics.findIndex(t => t.id === editingTopicId);
+                if (idx !== -1) overviewTopics[idx] = { ...overviewTopics[idx], tag, title, description };
+                showToast(`Updated "${title}".`, 'success');
+            } else {
+                overviewTopics.push({ id: 'topic-' + Date.now(), tag, title, description });
+                showToast(`Added "${title}" to Overview.`, 'success');
+            }
+            saveOverviewData();
+            renderOverviewPage();
+            closeTopicModal();
+        }
+
+        // Section B Modal Controls
+        function openMaterialModal(id = null) {
+            editingMaterialId = id;
+            const form = document.getElementById('material-form');
+            form.reset();
+            if (id) {
+                const item = overviewMaterials.find(m => m.id === id);
+                if (!item) return;
+                document.getElementById('material-modal-title').textContent = 'Edit Building Material';
+                document.getElementById('mat-submit-btn').textContent = 'Update Material';
+                document.getElementById('mat-name').value = item.name;
+                document.getElementById('mat-category').value = item.category;
+                document.getElementById('mat-property').value = item.property || '';
+                document.getElementById('mat-desc').value = item.description;
+                document.getElementById('mat-tags').value = item.tags || '';
+            } else {
+                document.getElementById('material-modal-title').textContent = 'Add Building Material';
+                document.getElementById('mat-submit-btn').textContent = 'Save Material';
+            }
+            document.getElementById('material-modal').classList.remove('hidden');
+            document.getElementById('mat-name').focus();
+        }
+
+        function closeMaterialModal() {
+            editingMaterialId = null;
+            document.getElementById('material-modal').classList.add('hidden');
+            document.getElementById('material-form').reset();
+        }
+
+        function handleSaveMaterial(event) {
+            event.preventDefault();
+            const name = document.getElementById('mat-name').value.trim();
+            const category = document.getElementById('mat-category').value.trim();
+            const property = document.getElementById('mat-property').value.trim();
+            const description = document.getElementById('mat-desc').value.trim();
+            const tags = document.getElementById('mat-tags').value.trim();
+            if (!name || !category || !description) return;
+
+            if (editingMaterialId) {
+                const idx = overviewMaterials.findIndex(m => m.id === editingMaterialId);
+                if (idx !== -1) overviewMaterials[idx] = { ...overviewMaterials[idx], name, category, property, description, tags };
+                showToast(`Updated "${name}".`, 'success');
+            } else {
+                overviewMaterials.push({ id: 'mat-' + Date.now(), name, category, property, description, tags });
+                showToast(`Added "${name}" to Building Materials.`, 'success');
+            }
+            saveOverviewData();
+            renderOverviewPage();
+            closeMaterialModal();
+        }
+
+        // Section C Modal Controls
+        function openEraPointModal(defaultEra = 'Early Medieval', id = null) {
+            editingEraPointId = id;
+            const form = document.getElementById('era-point-form');
+            form.reset();
+            if (id) {
+                const item = overviewEraPoints.find(p => p.id === id);
+                if (!item) return;
+                document.getElementById('era-point-modal-title').textContent = 'Edit Medieval Era Point';
+                document.getElementById('era-point-submit-btn').textContent = 'Update Point';
+                const radio = document.querySelector(`input[name="eraPointType"][value="${item.era}"]`);
+                if (radio) radio.checked = true;
+                document.getElementById('era-point-title').value = item.title;
+                document.getElementById('era-point-desc').value = item.description;
+            } else {
+                document.getElementById('era-point-modal-title').textContent = 'Add Medieval Era Point';
+                document.getElementById('era-point-submit-btn').textContent = 'Save Point';
+                const radio = document.querySelector(`input[name="eraPointType"][value="${defaultEra}"]`);
+                if (radio) radio.checked = true;
+            }
+            document.getElementById('era-point-modal').classList.remove('hidden');
+            document.getElementById('era-point-title').focus();
+        }
+
+        function closeEraPointModal() {
+            editingEraPointId = null;
+            document.getElementById('era-point-modal').classList.add('hidden');
+            document.getElementById('era-point-form').reset();
+        }
+
+        function handleSaveEraPoint(event) {
+            event.preventDefault();
+            const era = document.querySelector('input[name="eraPointType"]:checked').value;
+            const title = document.getElementById('era-point-title').value.trim();
+            const description = document.getElementById('era-point-desc').value.trim();
+            if (!title || !description) return;
+
+            if (editingEraPointId) {
+                const idx = overviewEraPoints.findIndex(p => p.id === editingEraPointId);
+                if (idx !== -1) overviewEraPoints[idx] = { ...overviewEraPoints[idx], era, title, description };
+                showToast(`Updated "${title}".`, 'success');
+            } else {
+                overviewEraPoints.push({ id: 'era-' + Date.now(), era, title, description });
+                showToast(`Added "${title}" to ${era}.`, 'success');
+            }
+            saveOverviewData();
+            renderOverviewPage();
+            closeEraPointModal();
+        }
+
+        // Load user-added monuments from localStorage (defaults to empty array [])
+        function loadMonuments() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed)) {
+                        monuments = parsed;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.error('Error reading localStorage:', err);
+            }
+            monuments = [];
+        }
+
+        function saveMonuments() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(monuments));
+            } catch (err) {
+                console.error('Error saving to localStorage:', err);
+            }
+        }
+
+        // =====================================================================
+        // TWO-PART VIEW SWITCHING
+        // =====================================================================
+        function switchView(viewName) {
+            const overviewEl = document.getElementById('view-overview');
+            const archiveEl = document.getElementById('view-archive');
+            const navOverview = document.getElementById('nav-overview');
+            const navArchive = document.getElementById('nav-archive');
+
+            if (viewName === 'archive') {
+                overviewEl.classList.add('hidden');
+                archiveEl.classList.remove('hidden');
+
+                navArchive.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-ochre-500/20 text-ochre-100 border border-ochre-500/50 flex items-center gap-1.5';
+                navOverview.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-parchment-200 hover:text-white hover:bg-slateStone-800 border border-transparent';
+            } else {
+                archiveEl.classList.add('hidden');
+                overviewEl.classList.remove('hidden');
+
+                navOverview.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-ochre-500/20 text-ochre-100 border border-ochre-500/50';
+                navArchive.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-parchment-200 hover:text-white hover:bg-slateStone-800 border border-transparent flex items-center gap-1.5';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openArchiveFiltered(era) {
+            setEraFilter(era);
+            switchView('archive');
+        }
+
+        // =====================================================================
+        // FILTERS & DISPLAY MODE
+        // =====================================================================
+        function setEraFilter(era) {
+            activeEra = era;
+            const tabs = {
+                'All': document.getElementById('tab-era-all'),
+                'Early Medieval': document.getElementById('tab-era-early'),
+                'Late Medieval': document.getElementById('tab-era-late')
+            };
+
+            Object.entries(tabs).forEach(([key, btn]) => {
+                if (key === era) {
+                    btn.className = 'era-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-slateStone-900 text-white shadow-sm';
+                } else {
+                    btn.className = 'era-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slateStone-800 hover:bg-parchment-100';
+                }
+            });
+
+            renderArchive();
+        }
+
+        function setDisplayMode(mode) {
+            displayMode = mode;
+            const btnCard = document.getElementById('btn-mode-card');
+            const btnTable = document.getElementById('btn-mode-table');
+
+            if (mode === 'card') {
+                btnCard.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-slateStone-900 shadow-sm';
+                btnTable.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slateStone-700 hover:text-slateStone-900';
+            } else {
+                btnTable.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-slateStone-900 shadow-sm';
+                btnCard.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slateStone-700 hover:text-slateStone-900';
+            }
+
+            renderArchive();
+        }
+
+        function populateMaterialFilter() {
+            const select = document.getElementById('material-filter');
+            const currentVal = select.value;
+            const uniqueMaterials = [...new Set(monuments.map(m => m.primaryMaterial.trim()))].sort();
+
+            select.innerHTML = '<option value="All">All Primary Materials</option>';
+            uniqueMaterials.forEach(mat => {
+                const opt = document.createElement('option');
+                opt.value = mat;
+                opt.textContent = mat;
+                select.appendChild(opt);
+            });
+
+            if (uniqueMaterials.includes(currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function clearFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('material-filter').value = 'All';
+            setEraFilter('All');
+        }
+
+        function getFilteredMonuments() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const materialFilter = document.getElementById('material-filter').value;
+
+            return monuments.filter(m => {
+                const matchesEra = activeEra === 'All' || m.era === activeEra;
+                const matchesMaterial = materialFilter === 'All' || m.primaryMaterial.trim() === materialFilter;
+                const matchesQuery = !query || [
+                    m.name,
+                    m.location || '',
+                    m.dynasty,
+                    m.primaryMaterial,
+                    m.compositions,
+                    m.timePeriod,
+                    m.notes || ''
+                ].some(field => field.toLowerCase().includes(query));
+
+                return matchesEra && matchesMaterial && matchesQuery;
+            });
+        }
+
+        // =====================================================================
+        // RENDERING STATS, CARDS & TABLE
+        // =====================================================================
+        function updateStats() {
+            const total = monuments.length;
+            const earlyCount = monuments.filter(m => m.era === 'Early Medieval').length;
+            const lateCount = monuments.filter(m => m.era === 'Late Medieval').length;
+
+            // Calculate most common primary material
+            const freq = {};
+            let topMat = '—';
+            let maxCount = 0;
+            monuments.forEach(m => {
+                const key = m.primaryMaterial.trim();
+                freq[key] = (freq[key] || 0) + 1;
+                if (freq[key] > maxCount) {
+                    maxCount = freq[key];
+                    topMat = key;
+                }
+            });
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-early').textContent = earlyCount;
+            document.getElementById('stat-late').textContent = lateCount;
+            document.getElementById('stat-top-material').textContent = topMat;
+            document.getElementById('nav-count-badge').textContent = total;
+
+            // Enable/disable toolbar buttons based on whether records exist
+            const isEmpty = total === 0;
+            document.getElementById('btn-clear-all').disabled = isEmpty;
+            document.getElementById('btn-export-csv').disabled = isEmpty;
+            document.getElementById('btn-export-json').disabled = isEmpty;
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderArchive() {
+            updateStats();
+            const filtered = getFilteredMonuments();
+            const cardGrid = document.getElementById('archive-card-grid');
+            const tableWrapper = document.getElementById('archive-table-wrapper');
+            const tableBody = document.getElementById('archive-table-body');
+            const zeroState = document.getElementById('archive-zero-state');
+            const emptyState = document.getElementById('archive-empty-state');
+            const countLabel = document.getElementById('results-count-label');
+
+            countLabel.textContent = `Showing ${filtered.length} of ${monuments.length} monument${monuments.length === 1 ? '' : 's'}`;
+
+            // Case 1: Archive has 0 total entries
+            if (monuments.length === 0) {
+                cardGrid.classList.add('hidden');
+                tableWrapper.classList.add('hidden');
+                emptyState.classList.add('hidden');
+                zeroState.classList.remove('hidden');
+                return;
+            }
+
+            zeroState.classList.add('hidden');
+
+            // Case 2: Entries exist, but current search/filter matched 0
+            if (filtered.length === 0) {
+                cardGrid.classList.add('hidden');
+                tableWrapper.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            if (displayMode === 'card') {
+                cardGrid.classList.remove('hidden');
+                tableWrapper.classList.add('hidden');
+                cardGrid.innerHTML = filtered.map(m => createMonumentCardHTML(m)).join('');
+            } else {
+                cardGrid.classList.add('hidden');
+                tableWrapper.classList.remove('hidden');
+                tableBody.innerHTML = filtered.map(m => createMonumentRowHTML(m)).join('');
+            }
+        }
+
+        function createMonumentCardHTML(m) {
+            const isEarly = m.era === 'Early Medieval';
+            const eraBadgeClass = isEarly
+                ? 'bg-ochre-100 text-ochre-600 border-ochre-500/40'
+                : 'bg-sandstone-100 text-terracotta-700 border-terracotta-600/40';
+            const topBorderClass = isEarly ? 'border-t-ochre-500' : 'border-t-terracotta-600';
+
+            const chips = m.compositions
+                .split(',')
+                .map(c => c.trim())
+                .filter(Boolean)
+                .map(c => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-parchment-200/90 text-slateStone-800 font-medium">${escapeHTML(c)}</span>`)
+                .join('');
+
+            const locationHTML = m.location
+                ? `<p class="text-xs text-slateStone-700 mt-0.5 flex items-center gap-1"><span>📍 ${escapeHTML(m.location)}</span></p>`
+                : '';
+
+            const notesHTML = m.notes
+                ? `<div class="pt-2 border-t border-parchment-200/80"><span class="text-[10px] uppercase font-bold tracking-wider text-slateStone-700/70 block mb-0.5">Notes</span><p class="text-xs text-slateStone-700 leading-relaxed">${escapeHTML(m.notes)}</p></div>`
+                : '';
+
+            return `
+                <article class="bg-parchment-50 rounded-2xl border border-parchment-300 border-t-4 ${topBorderClass} shadow-sm card-lift flex flex-col justify-between overflow-hidden">
+                    <div class="p-5 space-y-4">
+                        <!-- Top Badges -->
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${eraBadgeClass}">
+                                ${escapeHTML(m.era)}
+                            </span>
+                            <span class="text-xs font-semibold text-slateStone-700">
+                                ${escapeHTML(m.timePeriod)}
+                            </span>
+                        </div>
+
+                        <!-- Title & Location -->
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slateStone-900 leading-snug">
+                                ${escapeHTML(m.name)}
+                            </h3>
+                            ${locationHTML}
+                        </div>
+
+                        <!-- Key Metadata Grid -->
+                        <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-parchment-100 border border-parchment-200 text-xs">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slateStone-700/70 block">Dynasty</span>
+                                <span class="font-semibold text-slateStone-900 block mt-0.5">${escapeHTML(m.dynasty)}</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slateStone-700/70 block">Approx. Build Time</span>
+                                <span class="font-semibold text-slateStone-900 block mt-0.5">${escapeHTML(m.buildTime)}</span>
+                            </div>
+                        </div>
+
+                        <!-- Material Used Most -->
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slateStone-700/70 block mb-1">Material Used Most</span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slateStone-900 text-ochre-100 text-xs font-bold shadow-sm">
+                                ${escapeHTML(m.primaryMaterial)}
+                            </span>
+                        </div>
+
+                        <!-- Materials Compositions -->
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slateStone-700/70 block mb-1.5">Material Compositions</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${chips}
+                            </div>
+                        </div>
+
+                        ${notesHTML}
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-5 py-3 bg-parchment-100/80 border-t border-parchment-200 flex items-center justify-between">
+                        <span class="text-[11px] text-slateStone-700/75 font-medium">${isEarly ? 'Trabeate / Stone Era' : 'Arcuate / Imperial Era'}</span>
+                        <div class="flex items-center gap-3">
+                            <button onclick="openEditModal('${m.id}')" class="text-xs font-semibold text-slateStone-800 hover:text-sandstone-700 hover:underline cursor-pointer">Edit</button>
+                            <button onclick="openDeleteModal('${m.id}')" class="text-xs font-semibold text-terracotta-700 hover:text-terracotta-800 hover:underline cursor-pointer">Delete</button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function createMonumentRowHTML(m) {
+            const isEarly = m.era === 'Early Medieval';
+            const eraBadgeClass = isEarly
+                ? 'bg-ochre-100 text-ochre-600 border-ochre-500/40'
+                : 'bg-sandstone-100 text-terracotta-700 border-terracotta-600/40';
+
+            const chips = m.compositions
+                .split(',')
+                .map(c => c.trim())
+                .filter(Boolean)
+                .map(c => `<span class="inline-block text-[11px] px-2 py-0.5 rounded bg-parchment-200 text-slateStone-800 font-medium mr-1 mb-1">${escapeHTML(c)}</span>`)
+                .join('');
+
+            return `
+                <tr class="hover:bg-parchment-100/80 transition">
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${eraBadgeClass}">${escapeHTML(m.era)}</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-serif font-bold text-slateStone-900">${escapeHTML(m.name)}</div>
+                        ${m.location ? `<div class="text-xs text-slateStone-700">${escapeHTML(m.location)}</div>` : ''}
+                        ${m.notes ? `<div class="text-[11px] text-slateStone-700/80 mt-0.5 italic max-w-xs">${escapeHTML(m.notes)}</div>` : ''}
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-xs font-medium">${escapeHTML(m.timePeriod)}</td>
+                    <td class="py-3.5 px-4 text-xs font-semibold text-slateStone-900">${escapeHTML(m.dynasty)}</td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-lg bg-slateStone-900 text-ochre-100 text-xs font-bold">${escapeHTML(m.primaryMaterial)}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs text-slateStone-700 max-w-xs">${chips}</td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-xs font-semibold text-slateStone-900">${escapeHTML(m.buildTime)}</td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button onclick="openEditModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-parchment-200 text-slateStone-900 hover:bg-parchment-300 text-xs font-semibold transition cursor-pointer">Edit</button>
+                            <button onclick="openDeleteModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-sandstone-100 text-terracotta-700 hover:bg-terracotta-600 hover:text-white text-xs font-semibold transition cursor-pointer">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // =====================================================================
+        // ADD, EDIT, DELETE & CLEAR ALL ACTIONS
+        // =====================================================================
+        function openAddModal() {
+            editingId = null;
+            document.getElementById('add-monument-form').reset();
+            document.getElementById('modal-title').textContent = 'Add New Monument Record';
+            document.getElementById('modal-subtitle').textContent = 'Enter an Early or Late Medieval architectural record into your archive';
+            document.getElementById('modal-submit-btn').textContent = 'Save Monument Record';
+            document.getElementById('add-modal').classList.remove('hidden');
+            document.getElementById('input-name').focus();
+        }
+
+        function openEditModal(id) {
+            const target = monuments.find(m => m.id === id);
+            if (!target) return;
+
+            editingId = id;
+            document.getElementById('modal-title').textContent = 'Edit Monument Record';
+            document.getElementById('modal-subtitle').textContent = `Updating "${target.name}"`;
+            document.getElementById('modal-submit-btn').textContent = 'Update Monument Record';
+
+            const eraRadio = document.querySelector(`input[name="era"][value="${target.era}"]`);
+            if (eraRadio) eraRadio.checked = true;
+
+            document.getElementById('input-name').value = target.name;
+            document.getElementById('input-location').value = target.location || '';
+            document.getElementById('input-period').value = target.timePeriod;
+            document.getElementById('input-dynasty').value = target.dynasty;
+            document.getElementById('input-primary-material').value = target.primaryMaterial;
+            document.getElementById('input-build-time').value = target.buildTime;
+            document.getElementById('input-compositions').value = target.compositions;
+            document.getElementById('input-notes').value = target.notes || '';
+
+            document.getElementById('add-modal').classList.remove('hidden');
+            document.getElementById('input-name').focus();
+        }
+
+        function closeAddModal() {
+            editingId = null;
+            document.getElementById('add-modal').classList.add('hidden');
+            document.getElementById('add-monument-form').reset();
+        }
+
+        function handleSaveMonument(event) {
+            event.preventDefault();
+
+            const era = document.querySelector('input[name="era"]:checked').value;
+            const name = document.getElementById('input-name').value.trim();
+            const location = document.getElementById('input-location').value.trim();
+            const timePeriod = document.getElementById('input-period').value.trim();
+            const dynasty = document.getElementById('input-dynasty').value.trim();
+            const primaryMaterial = document.getElementById('input-primary-material').value.trim();
+            const buildTime = document.getElementById('input-build-time').value.trim();
+            const compositions = document.getElementById('input-compositions').value.trim();
+            const notes = document.getElementById('input-notes').value.trim();
+
+            if (!name || !timePeriod || !dynasty || !primaryMaterial || !buildTime || !compositions) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+
+            if (editingId) {
+                const idx = monuments.findIndex(m => m.id === editingId);
+                if (idx !== -1) {
+                    monuments[idx] = {
+                        ...monuments[idx],
+                        era,
+                        name,
+                        location,
+                        timePeriod,
+                        dynasty,
+                        primaryMaterial,
+                        buildTime,
+                        compositions,
+                        notes
+                    };
+                }
+                showToast(`Updated "${name}".`, 'success');
+            } else {
+                monuments.unshift({
+                    id: 'monument-' + Date.now(),
+                    era,
+                    name,
+                    location,
+                    timePeriod,
+                    dynasty,
+                    primaryMaterial,
+                    buildTime,
+                    compositions,
+                    notes
+                });
+                showToast(`Added "${name}" to your archive.`, 'success');
+            }
+
+            saveMonuments();
+            populateMaterialFilter();
+            renderArchive();
+            closeAddModal();
+        }
+
+        function openDeleteModal(id, type = 'monument') {
+            let label = 'this record';
+            if (type === 'monument') {
+                const target = monuments.find(m => m.id === id);
+                if (!target) return;
+                label = `"${target.name}"`;
+            } else if (type === 'topic') {
+                const target = overviewTopics.find(t => t.id === id);
+                if (!target) return;
+                label = `"${target.title}"`;
+            } else if (type === 'material') {
+                const target = overviewMaterials.find(m => m.id === id);
+                if (!target) return;
+                label = `"${target.name}"`;
+            } else if (type === 'eraPoint') {
+                const target = overviewEraPoints.find(p => p.id === id);
+                if (!target) return;
+                label = `"${target.title}"`;
+            }
+            pendingDelete = { id, type, label };
+            document.getElementById('delete-modal-text').textContent = `Are you sure you want to permanently remove ${label}?`;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            pendingDelete = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        }
+
+        function confirmDeleteMonument() {
+            if (!pendingDelete) return;
+            const { id, type, label } = pendingDelete;
+
+            if (type === 'monument') {
+                monuments = monuments.filter(m => m.id !== id);
+                saveMonuments();
+                populateMaterialFilter();
+                renderArchive();
+            } else if (type === 'topic') {
+                overviewTopics = overviewTopics.filter(t => t.id !== id);
+                saveOverviewData();
+                renderOverviewPage();
+            } else if (type === 'material') {
+                overviewMaterials = overviewMaterials.filter(m => m.id !== id);
+                saveOverviewData();
+                renderOverviewPage();
+            } else if (type === 'eraPoint') {
+                overviewEraPoints = overviewEraPoints.filter(p => p.id !== id);
+                saveOverviewData();
+                renderOverviewPage();
+            }
+
+            closeDeleteModal();
+            showToast(`Deleted ${label}.`, 'info');
+        }
+
+        function openClearAllModal() {
+            if (monuments.length === 0) return;
+            document.getElementById('clear-modal').classList.remove('hidden');
+        }
+
+        function closeClearAllModal() {
+            document.getElementById('clear-modal').classList.add('hidden');
+        }
+
+        function confirmClearAll() {
+            monuments = [];
+            saveMonuments();
+            populateMaterialFilter();
+            clearFilters();
+            closeClearAllModal();
+            showToast('Cleared all monument records.', 'info');
+        }
+
+        // =====================================================================
+        // IMPORT JSON & EXPORT CSV / JSON
+        // =====================================================================
+        function handleImportJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!Array.isArray(parsed)) {
+                        showToast('Invalid JSON format: expected an array of monuments.', 'error');
+                        return;
+                    }
+                    const validItems = parsed.filter(item => item && item.name && item.era && item.primaryMaterial).map((item, idx) => ({
+                        id: item.id || `imported-${Date.now()}-${idx}`,
+                        era: item.era === 'Early Medieval' ? 'Early Medieval' : 'Late Medieval',
+                        name: String(item.name).trim(),
+                        location: item.location ? String(item.location).trim() : '',
+                        timePeriod: item.timePeriod ? String(item.timePeriod).trim() : 'Unknown',
+                        dynasty: item.dynasty ? String(item.dynasty).trim() : 'Unknown',
+                        primaryMaterial: String(item.primaryMaterial).trim(),
+                        compositions: item.compositions ? String(item.compositions).trim() : String(item.primaryMaterial).trim(),
+                        buildTime: item.buildTime ? String(item.buildTime).trim() : 'Unknown',
+                        notes: item.notes ? String(item.notes).trim() : ''
+                    }));
+
+                    if (validItems.length === 0) {
+                        showToast('No valid monument records found in the JSON file.', 'error');
+                        return;
+                    }
+
+                    monuments = [...validItems, ...monuments];
+                    saveMonuments();
+                    populateMaterialFilter();
+                    renderArchive();
+                    showToast(`Imported ${validItems.length} monument record${validItems.length === 1 ? '' : 's'}!`, 'success');
+                } catch (err) {
+                    showToast('Could not parse JSON file. Please check the file format.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function exportJSON() {
+            if (monuments.length === 0) return;
+            const dataStr = JSON.stringify(getFilteredMonuments(), null, 2);
+            downloadFile(dataStr, 'medieval-india-monuments.json', 'application/json');
+            showToast('Exported archive as JSON.', 'success');
+        }
+
+        function exportCSV() {
+            if (monuments.length === 0) return;
+            const rows = getFilteredMonuments();
+            const headers = ['Era', 'Monument Name', 'Location', 'Time Period', 'Dynasty', 'Material Used Most', 'Material Compositions', 'Approx. Build Time', 'Notes'];
+            const csvLines = [headers.join(',')];
+
+            rows.forEach(m => {
+                const vals = [m.era, m.name, m.location || '', m.timePeriod, m.dynasty, m.primaryMaterial, m.compositions, m.buildTime, m.notes || '']
+                    .map(v => `"${String(v).replace(/"/g, '""')}"`);
+                csvLines.push(vals.join(','));
+            });
+
+            downloadFile(csvLines.join('\n'), 'medieval-india-monuments.csv', 'text/csv;charset=utf-8;');
+            showToast('Exported archive as CSV.', 'success');
+        }
+
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // =====================================================================
+        // TOAST NOTIFICATIONS
+        // =====================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-terracotta-800 border-terracotta-600'
+                : type === 'info'
+                    ? 'bg-slateStone-900 border-ochre-500/50'
+                    : 'bg-slateStone-900 border-ochre-500';
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl text-parchment-50 text-xs sm:text-sm font-medium shadow-xl border ${bgClass} transition-all duration-300`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Run on DOM ready
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
